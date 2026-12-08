@@ -4,25 +4,25 @@ A lightweight REST API to download TikTok videos and audio without watermarks us
 
 ---
 
-## 📋 Table of Contents
-- [Features](#-features)
-- [Provider Comparison](#-provider-comparison)
-- [Installation & Running Locally](#-installation--running-locally)
-- [API Endpoints](#-api-endpoints)
-- [Response Examples by Provider](#-response-examples-by-provider)
-- [Error Response Examples](#-error-response-examples)
-- [Deploy to Vercel](#-deploy-to-vercel)
+## <img src="https://api.iconify.design/lucide/list.svg?color=%2364748b" width="20" height="20" align="absmiddle" /> Table of Contents
+- [Features](#features)
+- [Provider Comparison](#provider-comparison)
+- [Installation & Running Locally](#installation--running-locally)
+- [API Endpoints](#api-endpoints)
+- [Response Examples by Provider](#response-examples-by-provider)
+- [Error Response Examples](#error-response-examples)
+- [Deploy to Vercel](#deploy-to-vercel)
 
 ---
 
-## ✨ Features
+## <img src="https://api.iconify.design/lucide/sparkles.svg?color=%2364748b" width="20" height="20" align="absmiddle" /> Features
 - **Pure JSON Requests**: Directly calls provider JSON API endpoints without parsing HTML elements.
 - **Selectable Multi-Provider**: Choose a specific source via `?provider=...` or use `auto` to automatically fall back to the next provider if one fails.
 - **Serverless Ready**: Pre-configured for Vercel (`vercel.json`).
 
 ---
 
-## 🔍 Provider Comparison
+## <img src="https://api.iconify.design/lucide/search.svg?color=%2364748b" width="20" height="20" align="absmiddle" /> Provider Comparison
 
 | Provider | Description & Highlights | `videoInfo` Fields Returned | `download` Fields Returned |
 | --- | --- | --- | --- |
@@ -33,7 +33,7 @@ A lightweight REST API to download TikTok videos and audio without watermarks us
 
 ---
 
-## 🚀 Installation & Running Locally
+## <img src="https://api.iconify.design/lucide/rocket.svg?color=%2364748b" width="20" height="20" align="absmiddle" /> Installation & Running Locally
 
 1. Make sure **Node.js >= 18** is installed.
 2. Navigate to the project folder and install dependencies:
@@ -49,7 +49,7 @@ A lightweight REST API to download TikTok videos and audio without watermarks us
 
 ---
 
-## 📡 API Endpoints
+## <img src="https://api.iconify.design/lucide/radio.svg?color=%2364748b" width="20" height="20" align="absmiddle" /> API Endpoints
 
 ### 1. Health / Status Check
 ```http
@@ -100,7 +100,7 @@ curl "http://localhost:3000/api/tiktok?url=https://www.tiktok.com/@coniijuniorof
 
 ---
 
-## 📦 Response Examples by Provider
+## <img src="https://api.iconify.design/lucide/package.svg?color=%2364748b" width="20" height="20" align="absmiddle" /> Response Examples by Provider
 
 ### 1. Provider `tikwm` (`?provider=tikwm`)
 ```json
@@ -196,7 +196,7 @@ curl "http://localhost:3000/api/tiktok?url=https://www.tiktok.com/@coniijuniorof
 
 ---
 
-## ⚠️ Error Response Examples
+## <img src="https://api.iconify.design/lucide/alert-triangle.svg?color=%2364748b" width="20" height="20" align="absmiddle" /> Error Response Examples
 
 - **Missing `url` parameter (`400`):**
   ```json
@@ -224,7 +224,7 @@ curl "http://localhost:3000/api/tiktok?url=https://www.tiktok.com/@coniijuniorof
 
 ---
 
-## 🌍 Deploy to Vercel
+## <img src="https://api.iconify.design/lucide/globe.svg?color=%2364748b" width="20" height="20" align="absmiddle" /> Deploy to Vercel
 1. Push this repository to GitHub.
 2. Open [Vercel](https://vercel.com/), click **New Project**, and import this repository.
 3. Click **Deploy** (routing is already configured in `vercel.json`).

@@ -1,57 +1,57 @@
 # TikTok Downloader API (Multi-Provider)
 
-REST API ringan untuk mengunduh video & audio TikTok tanpa watermark menggunakan **pure HTTPS JSON request** (tanpa HTML element scraping), dilengkapi dukungan **multi-provider** yang bisa dipilih manual maupun otomatis (*auto-fallback*). Siap dijalankan di lokal maupun di-deploy ke **Vercel** sebagai *Serverless Function*.
+A lightweight REST API to download TikTok videos and audio without watermarks using **pure HTTPS JSON requests** (no HTML element scraping), with **multi-provider** support that can be selected manually or via automatic fallback. Ready to run locally or deploy to **Vercel** as a *Serverless Function*.
 
 ---
 
-## 📋 Daftar Isi
-- [Fitur Utama](#-fitur-utama)
-- [Perbandingan Provider](#-perbandingan-provider)
-- [Instalasi & Menjalankan Server](#-instalasi--menjalankan-server)
-- [Daftar Endpoint](#-daftar-endpoint)
-- [Contoh Response per Provider](#-contoh-response-per-provider)
-- [Contoh Response Error](#-contoh-response-error)
-- [Deploy ke Vercel](#-deploy-ke-vercel)
+## 📋 Table of Contents
+- [Features](#-features)
+- [Provider Comparison](#-provider-comparison)
+- [Installation & Running Locally](#-installation--running-locally)
+- [API Endpoints](#-api-endpoints)
+- [Response Examples by Provider](#-response-examples-by-provider)
+- [Error Response Examples](#-error-response-examples)
+- [Deploy to Vercel](#-deploy-to-vercel)
 
 ---
 
-## ✨ Fitur Utama
-- **Pure JSON Request**: Langsung menembak endpoint JSON API dari provider tanpa mengurai elemen HTML.
-- **Multi-Provider Selectable**: Pilih sumber lewat query `?provider=...` atau gunakan `auto` agar otomatis pindah ke provider berikutnya jika salah satu gagal.
-- **Serverless Ready**: Sudah terkonfigurasi untuk Vercel (`vercel.json`).
+## ✨ Features
+- **Pure JSON Requests**: Directly calls provider JSON API endpoints without parsing HTML elements.
+- **Selectable Multi-Provider**: Choose a specific source via `?provider=...` or use `auto` to automatically fall back to the next provider if one fails.
+- **Serverless Ready**: Pre-configured for Vercel (`vercel.json`).
 
 ---
 
-## 🔍 Perbandingan Provider
+## 🔍 Provider Comparison
 
-| Provider | Deskripsi & Kelebihan | Field `videoInfo` yang Didapat | Field `download` yang Didapat |
+| Provider | Description & Highlights | `videoInfo` Fields Returned | `download` Fields Returned |
 | --- | --- | --- | --- |
-| `auto` *(default)* | Mencoba berurutan: `tikwm` → `snaptik` → `postowl` | Mengikuti provider yang berhasil | Mengikuti provider yang berhasil |
-| `tikwm` | Paling lengkap (support HD, stats, author ID, & slideshow foto) | `id`, `desc`, `duration`, `cover`, `author` (`id`, `username`, `nickname`, `avatar`), `stats` (`plays`, `likes`, `comments`, `shares`) | `video_no_watermark`, `video_hd`, `video_watermark`, `audio_mp3`, *(+ `images` jika slideshow)* |
-| `snaptik` | Cepat, lengkap dengan stats & info author | `desc`, `duration`, `cover`, `author` (`username`, `nickname`, `avatar`), `stats` (`plays`, `likes`, `comments`, `shares`) *(tanpa `id`)* | `video_no_watermark`, `video_watermark`, `audio_mp3` |
-| `postowl` | Ringan, mendukung video HD & no-watermark | `desc`, `duration`, `cover`, `author` (`nickname`) *(tanpa `id` & `stats`)* | `video_no_watermark`, `video_hd`, `video_watermark`, `audio_mp3` |
+| `auto` *(default)* | Tries in order: `tikwm` → `snaptik` → `postowl` | Matches the succeeding provider | Matches the succeeding provider |
+| `tikwm` | Most complete (supports HD, stats, author ID, & photo slideshows) | `id`, `desc`, `duration`, `cover`, `author` (`id`, `username`, `nickname`, `avatar`), `stats` (`plays`, `likes`, `comments`, `shares`) | `video_no_watermark`, `video_hd`, `video_watermark`, `audio_mp3`, *(+ `images` for slideshows)* |
+| `snaptik` | Fast, includes video stats & author metadata | `desc`, `duration`, `cover`, `author` (`username`, `nickname`, `avatar`), `stats` (`plays`, `likes`, `comments`, `shares`) *(no `id`)* | `video_no_watermark`, `video_watermark`, `audio_mp3` |
+| `postowl` | Lightweight, supports HD & no-watermark video | `desc`, `duration`, `cover`, `author` (`nickname`) *(no `id` & `stats`)* | `video_no_watermark`, `video_hd`, `video_watermark`, `audio_mp3` |
 
 ---
 
-## 🚀 Instalasi & Menjalankan Server
+## 🚀 Installation & Running Locally
 
-1. Pastikan **Node.js >= 18** sudah terinstal.
-2. Masuk ke folder project dan instal dependency:
+1. Make sure **Node.js >= 18** is installed.
+2. Navigate to the project folder and install dependencies:
    ```bash
    npm install
    ```
-3. Jalankan server:
+3. Start the server:
    ```bash
    npm start
    ```
-   *(Atau `npm run dev` untuk mode development dengan auto-restart.)*
-4. Server berjalan di `http://localhost:3000`.
+   *(Or `npm run dev` for development mode with auto-restart.)*
+4. The server will run at `http://localhost:3000`.
 
 ---
 
-## 📡 Daftar Endpoint
+## 📡 API Endpoints
 
-### 1. Cek Status API
+### 1. Health / Status Check
 ```http
 GET /
 ```
@@ -66,7 +66,7 @@ GET /
 }
 ```
 
-### 2. Daftar Provider
+### 2. List Available Providers
 ```http
 GET /api/providers
 ```
@@ -78,29 +78,29 @@ GET /api/providers
 }
 ```
 
-### 3. Download Video / Audio TikTok
+### 3. Download TikTok Video / Audio
 ```http
-GET /api/tiktok?url=<LINK_TIKTOK>&provider=<PROVIDER>
+GET /api/tiktok?url=<TIKTOK_URL>&provider=<PROVIDER>
 ```
 
-| Parameter | Wajib | Default | Keterangan |
+| Parameter | Required | Default | Description |
 | --- | --- | --- | --- |
-| `url` | Ya | - | Link video TikTok (atau Video ID khusus `tikwm`) |
-| `provider` | Tidak | `auto` | Pilihan: `auto`, `tikwm`, `snaptik`, `postowl` |
+| `url` | Yes | - | TikTok video URL (or Video ID for `tikwm`) |
+| `provider` | No | `auto` | Options: `auto`, `tikwm`, `snaptik`, `postowl` |
 
-**Contoh Request:**
+**Example Requests:**
 ```bash
-# Mode auto (otomatis pilih tikwm, fallback ke snaptik/postowl jika gagal)
+# Auto mode (tries tikwm first, falls back to snaptik/postowl on failure)
 curl "http://localhost:3000/api/tiktok?url=https://www.tiktok.com/@coniijuniorofficiel/video/7716545064733789446"
 
-# Pilih provider spesifik
+# Specific provider
 curl "http://localhost:3000/api/tiktok?url=https://www.tiktok.com/@coniijuniorofficiel/video/7716545064733789446&provider=snaptik"
 curl "http://localhost:3000/api/tiktok?url=https://www.tiktok.com/@coniijuniorofficiel/video/7716545064733789446&provider=postowl"
 ```
 
 ---
 
-## 📦 Contoh Response per Provider
+## 📦 Response Examples by Provider
 
 ### 1. Provider `tikwm` (`?provider=tikwm`)
 ```json
@@ -133,7 +133,7 @@ curl "http://localhost:3000/api/tiktok?url=https://www.tiktok.com/@coniijuniorof
   }
 }
 ```
-*(Catatan: jika konten berupa slideshow/foto, field `download.images` akan otomatis ditambahkan berisi array URL gambar.)*
+*(Note: for photo/slideshow posts, `download.images` is automatically included as an array of image URLs.)*
 
 ### 2. Provider `snaptik` (`?provider=snaptik`)
 ```json
@@ -196,16 +196,16 @@ curl "http://localhost:3000/api/tiktok?url=https://www.tiktok.com/@coniijuniorof
 
 ---
 
-## ⚠️ Contoh Response Error
+## ⚠️ Error Response Examples
 
-- **Parameter `url` tidak dikirim (`400`):**
+- **Missing `url` parameter (`400`):**
   ```json
   {
     "status": "error",
     "message": "Parameter 'url' diperlukan. Contoh: /api/tiktok?url=LINK_TIKTOK&provider=auto"
   }
   ```
-- **Nama `provider` salah (`400`):**
+- **Invalid `provider` name (`400`):**
   ```json
   {
     "status": "error",
@@ -213,7 +213,7 @@ curl "http://localhost:3000/api/tiktok?url=https://www.tiktok.com/@coniijuniorof
     "message": "Provider 'ngasal' tidak tersedia. Pilihan valid: auto, tikwm, snaptik, postowl"
   }
   ```
-- **Provider gagal mengambil video (`502`):**
+- **Provider failed to fetch video (`502`):**
   ```json
   {
     "status": "error",
@@ -224,7 +224,7 @@ curl "http://localhost:3000/api/tiktok?url=https://www.tiktok.com/@coniijuniorof
 
 ---
 
-## 🌍 Deploy ke Vercel
-1. Push repository ini ke GitHub.
-2. Buka [Vercel](https://vercel.com/), pilih **New Project**, lalu import repository ini.
-3. Klik **Deploy** (routing sudah dikonfigurasi di `vercel.json`).
+## 🌍 Deploy to Vercel
+1. Push this repository to GitHub.
+2. Open [Vercel](https://vercel.com/), click **New Project**, and import this repository.
+3. Click **Deploy** (routing is already configured in `vercel.json`).

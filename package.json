@@ -4,16 +4,15 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js",
+    "dev": "node --watch index.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "Azrial Galih Prasetyo",
   "license": "ISC",
   "dependencies": {
     "axios": "^1.14.0",
-    "cheerio": "^1.2.0",
     "cors": "^2.8.6",
-    "express": "^5.2.1",
-    "form-data": "^4.0.5"
+    "express": "^5.2.1"
   }
 }
